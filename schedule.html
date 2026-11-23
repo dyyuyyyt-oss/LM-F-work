@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A busy school-day schedule, styled with an internal CSS style sheet.">
+  <title>My Busy Day | Stylish Schedule</title>
+  <style>
+    /* All presentation for this assignment lives in this internal style sheet. */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 3.5rem 1.25rem;
+      background: #eef3f5;
+      color: #203342;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    main { max-width: 960px; margin: 0 auto; }
+
+    .eyebrow {
+      margin: 0 0 0.5rem;
+      color: #286452;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      color: #143344;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+    }
+
+    .intro { max-width: 640px; margin: 1rem 0 1.75rem; color: #4c626f; }
+
+    .schedule-card {
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #ccd9df;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px #1433440d;
+    }
+
+    /* Table: set the layout, borders, and background of the table itself. */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      background: #fff;
+    }
+
+    caption {
+      padding: 1.25rem 1.5rem;
+      background: #fff;
+      color: #143344;
+      text-align: left;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+
+    /* Column: give the entire time column a distinct width and background. */
+    .time-column { width: 19%; background-color: #f0f6fa; }
+    .event-column { width: 31%; }
+    .details-column { width: 50%; }
+
+    /* Cells: these styles apply to every header and data cell. */
+    th, td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid #dce5e9;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+
+    /* Headers: clearly distinguish column headings and event row headings. */
+    thead th {
+      background: #143344;
+      color: #fff;
+      font-size: 0.875rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    tbody th { color: #203342; font-weight: 600; }
+    tbody td:last-child { color: #4c626f; }
+
+    /* Column cells: reinforce the time column with consistent text styling. */
+    tbody td:first-child {
+      color: #1b536f;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Row: use an ID selector to highlight the important homework session. */
+    #homework {
+      background-color: #e6f4eb;
+      box-shadow: inset 4px 0 #28734e;
+    }
+
+    #homework th, #homework td { color: #205239; }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    .priority {
+      display: block;
+      margin-top: 0.2rem;
+      color: #28613e;
+      font-size: 0.875rem;
+      font-weight: 400;
+    }
+
+    footer { padding-top: 1.25rem; color: #526773; font-size: 0.875rem; }
+    footer p { margin: 0; }
+
+    @media (max-width: 600px) {
+      body { padding: 2rem 0.75rem; }
+      caption { padding: 1rem 0.75rem; font-size: 1rem; }
+      th, td { padding: 0.875rem 0.625rem; }
+      .time-column { width: 25%; }
+      .event-column { width: 32%; }
+      .details-column { width: 43%; }
+      tbody td:first-child { white-space: normal; }
+    }
+
+    @media print {
+      body { padding: 0; background: #fff; }
+      .schedule-card { box-shadow: none; }
+      tr { break-inside: avoid; }
+      h1 { font-size: 2rem; }
+      th, td { padding: 0.5rem 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">My daily schedule</p>
+      <h1>A busy day, well planned.</h1>
+      <p class="intro">School, soccer, errands, and a little time to recharge. Here is how I would organize one of my busiest weekdays.</p>
+    </header>
+
+    <div class="schedule-card">
+      <table>
+        <caption>Monday, November 23, 2026 &middot; 13 events</caption>
+        <colgroup>
+          <col class="time-column">
+          <col class="event-column">
+          <col class="details-column">
+        </colgroup>
+        <thead>
+          <tr>
+            <th scope="col">Time</th>
+            <th scope="col">Event</th>
+            <th scope="col">The plan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><time datetime="06:30">6:30 AM</time></td>
+            <th scope="row">Wake up &amp; get ready</th>
+            <td>Make my bed, shower, and pack my school bag.</td>
+          </tr>
+          <tr>
+            <td><time datetime="07:00">7:00 AM</time></td>
+            <th scope="row">Breakfast</th>
+            <td>Eat oatmeal and fruit, then fill my water bottle.</td>
+          </tr>
+          <tr>
+            <td><time datetime="07:30">7:30 AM</time></td>
+            <th scope="row">Travel to school</th>
+            <td>Catch the bus and review my notes on the way.</td>
+          </tr>
+          <tr>
+            <td><time datetime="08:00">8:00 AM</time></td>
+            <th scope="row">Morning classes</th>
+            <td>Attend math, English, and history before lunch.</td>
+          </tr>
+          <tr>
+            <td><time datetime="12:00">12:00 PM</time></td>
+            <th scope="row">Lunch</th>
+            <td>Eat with friends and take a short walk outside.</td>
+          </tr>
+          <tr>
+            <td><time datetime="12:45">12:45 PM</time></td>
+            <th scope="row">Afternoon classes</th>
+            <td>Finish a science lab and practice HTML in computer class.</td>
+          </tr>
+          <tr>
+            <td><time datetime="15:15">3:15 PM</time></td>
+            <th scope="row">Soccer practice</th>
+            <td>Warm up, practice passing, and play a short scrimmage.</td>
+          </tr>
+          <tr>
+            <td><time datetime="16:30">4:30 PM</time></td>
+            <th scope="row">Grocery errand</th>
+            <td>Pick up milk, bread, and vegetables on the way home.</td>
+          </tr>
+          <tr id="homework">
+            <td><time datetime="17:00">5:00 PM</time></td>
+            <th scope="row">Homework<span class="priority">Focus time</span></th>
+            <td>Finish math problems and build my stylish schedule table.</td>
+          </tr>
+          <tr>
+            <td><time datetime="18:30">6:30 PM</time></td>
+            <th scope="row">Family dinner</th>
+            <td>Help set the table and share a meal with my family.</td>
+          </tr>
+          <tr>
+            <td><time datetime="19:00">7:00 PM</time></td>
+            <th scope="row">Evening chores</th>
+            <td>Wash the dishes, take out the trash, and tidy my room.</td>
+          </tr>
+          <tr>
+            <td><time datetime="19:30">7:30 PM</time></td>
+            <th scope="row">Read &amp; prepare</th>
+            <td>Read a chapter of my book and pack for tomorrow.</td>
+          </tr>
+          <tr>
+            <td><time datetime="21:00">9:00 PM</time></td>
+            <th scope="row">Wind down</th>
+            <td>Put away my phone, brush my teeth, and get ready for bed.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <p>A fictional school-day schedule created for the Stylish Schedule assignment.</p>
+    </footer>
+  </main>
+</body>
+</html>
