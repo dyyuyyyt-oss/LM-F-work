@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Meet the Windowsill Club: four fictional houseplants with different personalities and a shared love of teamwork.">
+  <title>Meet the Team | The Windowsill Club</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      background: #f5f8f3;
+      color: #243d32;
+      font: 1rem/1.7 "Segoe UI", Arial, sans-serif;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #b8e36c; outline-offset: 5px; }
+    .container { width: min(1120px, calc(100% - 3rem)); margin: 0 auto; }
+
+    /* POSITION: sticky navigation stays available as visitors read the bios. */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #163f32;
+      color: #fff;
+      border-bottom: 1px solid #3e6253;
+    }
+    .header-inner { padding: 1.15rem 0; }
+    .brand { float: left; font-weight: 750; text-decoration: none; letter-spacing: -0.02em; }
+    .brand-mark { color: #c1e987; margin-right: 0.4rem; }
+    nav { float: right; }
+    nav ul { margin: 0; padding: 0; list-style: none; }
+    nav li { display: inline-block; margin-left: 1.5rem; }
+    nav a { text-decoration: none; font-size: 0.9375rem; }
+    nav a:hover { color: #c1e987; text-decoration: underline; text-underline-offset: 0.35rem; }
+
+    /* Clear floated children so each section contains its own layout. */
+    .clearfix::after { content: ""; display: table; clear: both; }
+    .hero { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid #cedbca; }
+    .hero-copy { float: left; width: 67%; }
+    .eyebrow {
+      margin: 0 0 0.8rem;
+      color: #426442;
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+    h1 { margin: 0; font-size: clamp(2.8rem, 6vw, 4.75rem); line-height: 1.06; letter-spacing: -0.055em; }
+    h1 span { color: #477438; }
+    .hero-description { max-width: 590px; margin: 1.35rem 0 0; color: #4c6354; font-size: 1.125rem; }
+    .mission { float: right; width: 27%; margin-top: 1.7rem; padding-left: 1.5rem; border-left: 3px solid #94bd66; }
+    .mission h2 { margin: 0 0 0.65rem; font-size: 1.7rem; line-height: 1.2; }
+    .mission p { margin: 0; color: #4c6354; }
+    .team-section { padding: 2.75rem 0 1.75rem; }
+    .section-heading { margin: 0 0 0.4rem; font-size: 2.2rem; line-height: 1.2; letter-spacing: -0.035em; }
+    .section-intro { margin: 0 0 1.8rem; color: #4c6354; }
+
+    /* FLOAT: member profiles form two columns; each new pair starts a new row. */
+    .member {
+      float: left;
+      width: 48.5%;
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      background: #fff;
+      border: 1px solid #d4dfce;
+      border-top: 3px solid #456f45;
+      border-radius: 0 0 12px 12px;
+    }
+    .member:nth-child(odd) { clear: left; margin-right: 3%; }
+
+    /* FLOAT: the biography wraps beside the member's picture. */
+    .portrait {
+      float: left;
+      width: 124px;
+      margin: 0 1.25rem 0.75rem 0;
+      position: relative;
+    }
+    .portrait img { display: block; width: 100%; height: auto; border-radius: 70px 70px 10px 10px; }
+
+    /* POSITION: anchor each role label to its own illustration. */
+    .portrait figcaption {
+      position: absolute;
+      bottom: 0.55rem;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.1rem 0.65rem;
+      border-radius: 20px;
+      background: #fff;
+      color: #244732;
+      font-size: 0.875rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+    .member h3 { margin: 0; font-size: 2rem; line-height: 1.15; letter-spacing: -0.035em; }
+    .species { margin: 0.2rem 0 0.7rem; color: #567349; font-size: 0.875rem; font-weight: 650; }
+    .bio { margin: 0; }
+    .member-fact { clear: both; margin: 1.15rem 0 0; padding-top: 0.8rem; border-top: 1px solid #e1e9dc; font-size: 0.9375rem; }
+    .member-fact strong { color: #315e3c; }
+    .club-life { padding: 0 0 3rem; }
+    .club-note { float: left; width: 48.5%; padding: 1.5rem; border-radius: 12px; background: #e4edda; }
+    .club-note + .club-note { float: right; background: #163f32; color: #fff; }
+    .club-note h2 { margin: 0 0 0.6rem; font-size: 1.75rem; line-height: 1.2; }
+    .club-note p { margin: 0; }
+    .club-note .eyebrow { color: #426442; }
+    .club-note + .club-note .eyebrow { color: #c1e987; }
+    footer { padding: 1.5rem 0; border-top: 1px solid #cedbca; color: #52664f; font-size: 0.875rem; }
+    footer p { margin: 0; }
+    .skip-link { position: absolute; top: -5rem; left: 1rem; padding: 0.5rem 1rem; background: #fff; color: #163f32; z-index: 20; }
+    .skip-link:focus { top: 0.5rem; }
+
+    @media (max-width: 850px) {
+      .hero { padding: 3rem 0 2.5rem; }
+      .hero-copy, .mission { float: none; width: 100%; }
+      .mission { margin-top: 2rem; max-width: 560px; }
+      .member, .member:nth-child(odd) { float: none; width: 100%; margin-right: 0; }
+      .club-note, .club-note + .club-note { float: none; width: 100%; margin-bottom: 1rem; }
+    }
+    @media (max-width: 600px) {
+      html { scroll-padding-top: 8rem; }
+      .container { width: calc(100% - 2rem); }
+      .header-inner { padding: 0.8rem 0; }
+      .brand, nav { float: none; display: block; }
+      nav { margin-top: 0.45rem; }
+      nav li { margin: 0 1.1rem 0 0; }
+      .member { padding: 1.1rem; }
+      .portrait { width: 104px; margin-right: 1rem; }
+      .section-heading { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner clearfix">
+      <a class="brand" href="#about"><span class="brand-mark" aria-hidden="true">✳</span>The Windowsill Club</a>
+      <nav aria-label="Club navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#team">Our team</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#care">Club life</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="hero clearfix" id="about" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Four plants. One growing team.</p>
+        <h1 id="page-title">Small leaves.<br><span>Big team spirit.</span></h1>
+        <p class="hero-description">Meet the Windowsill Club, a fictional team of houseplants turning one sunny corner into a place where everyone can grow.</p>
+      </div>
+      <aside class="mission" aria-labelledby="mission-title">
+        <h2 id="mission-title">Rooted in teamwork.</h2>
+        <p>We bring different strengths to the same little garden: thoughtful plans, creative solutions, new connections, and plenty of encouragement.</p>
+      </aside>
+    </section>
+
+    <section class="team-section" id="team" aria-labelledby="team-title">
+      <h2 class="section-heading" id="team-title">The crew behind the greenery</h2>
+      <p class="section-intro">Get to know our four members, one leaf at a time.</p>
+
+      <div class="members clearfix">
+        <article class="member clearfix" aria-labelledby="fern-name">
+          <figure class="portrait">
+            <img src="pic/team/fern.svg" width="240" height="300" alt="Fern, a leafy Boston fern illustrated in a coral flowerpot.">
+            <figcaption>Organizer</figcaption>
+          </figure>
+          <h3 id="fern-name">Fern</h3>
+          <p class="species">Boston fern</p>
+          <p class="bio">Fern loves a calm corner and a good plan. As our organizer, she keeps the club calendar tidy and helps every member prepare for the next project. Her patient personality makes even a busy day feel manageable.</p>
+          <p class="member-fact"><strong>Team strength:</strong> Making a plan everyone can follow.</p>
+        </article>
+
+        <article class="member clearfix" aria-labelledby="spike-name">
+          <figure class="portrait">
+            <img src="pic/team/spike.svg" width="240" height="300" alt="Spike, a tall green cactus illustrated in a blue flowerpot.">
+            <figcaption>Problem solver</figcaption>
+          </figure>
+          <h3 id="spike-name">Spike</h3>
+          <p class="species">Cactus</p>
+          <p class="bio">Spike is our practical problem solver. He enjoys turning spare materials into useful things, from a seed tray to a tiny plant stand. When a project gets tricky, he stays steady and helps the crew try a new approach.</p>
+          <p class="member-fact"><strong>Team strength:</strong> Finding a clever way forward.</p>
+        </article>
+
+        <article class="member clearfix" aria-labelledby="ivy-name">
+          <figure class="portrait">
+            <img src="pic/team/ivy.svg" width="240" height="300" alt="Ivy, a trailing pothos with heart-shaped leaves illustrated in a lavender flowerpot.">
+            <figcaption>Connector</figcaption>
+          </figure>
+          <h3 id="ivy-name">Ivy</h3>
+          <p class="species">Golden pothos</p>
+          <p class="bio">Ivy is a friendly pothos who loves reaching out. She welcomes new club members, shares ideas, and makes sure quiet voices are heard. Her favorite part of any project is bringing different people and ideas together.</p>
+          <p class="member-fact"><strong>Team strength:</strong> Helping everyone feel included.</p>
+        </article>
+
+        <article class="member clearfix" aria-labelledby="sunny-name">
+          <figure class="portrait">
+            <img src="pic/team/sunny.svg" width="240" height="300" alt="Sunny, a flowering kalanchoe with yellow blooms illustrated in a golden flowerpot.">
+            <figcaption>Encourager</figcaption>
+          </figure>
+          <h3 id="sunny-name">Sunny</h3>
+          <p class="species">Flowering kalanchoe</p>
+          <p class="bio">Sunny brings a bright outlook to the windowsill. She designs cheerful project signs and celebrates every small success. When the crew needs a boost, her encouraging words remind everyone that progress takes time.</p>
+          <p class="member-fact"><strong>Team strength:</strong> Keeping the team's spirits growing.</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="club-life clearfix">
+      <section class="club-note" id="projects" aria-labelledby="projects-title">
+        <p class="eyebrow">Our next project</p>
+        <h2 id="projects-title">A garden made together.</h2>
+        <p>Our crew is planning a miniature windowsill garden. Fern will organize the steps, Spike will build the plant stand, Ivy will gather ideas, and Sunny will create the labels.</p>
+      </section>
+      <section class="club-note" id="care" aria-labelledby="care-title">
+        <p class="eyebrow">Club life</p>
+        <h2 id="care-title">A little care goes a long way.</h2>
+        <p>At our imaginary weekly check-in, we share one new idea, offer a helping hand, and celebrate something that grew. Every member has a role, and every contribution matters.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>The Windowsill Club &middot; A fictional team created for a float and position assignment. All four illustrations were created for this page.</p>
+    </div>
+  </footer>
+</body>
+</html>
