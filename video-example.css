@@ -1,0 +1,22 @@
+/* Page layout and readable text. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  background: #eef2f7;
+  color: #1f2d43;
+  font: 1rem/1.6 Arial, sans-serif;
+}
+main { max-width: 900px; margin: 0 auto; }
+h1 { font-size: 2rem; line-height: 1.2; }
+a { color: #224cb5; }
+
+/* Keep the embedded player responsive at a 16:9 ratio. */
+.video-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+}

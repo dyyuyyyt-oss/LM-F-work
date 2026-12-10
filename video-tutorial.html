@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn to embed a YouTube video in HTML with six illustrated steps, an external CSS file, and a working NASA video example.">
+  <title>How to Embed a YouTube Video | Web Lab</title>
+  <link rel="stylesheet" href="video-tutorial.css">
+</head>
+<body>
+  <a class="skip-link" href="#tutorial">Skip to tutorial</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">WEB LAB <span>/ practical tutorials</span></a>
+      <nav aria-label="Page navigation">
+        <a href="#tutorial">The steps</a>
+        <a href="#finished-video">Finished example</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container" aria-labelledby="page-title">
+      <p class="eyebrow">HTML + CSS &middot; Beginner tutorial</p>
+      <h1 id="page-title">Put a video<br><span>on your webpage.</span></h1>
+      <p class="hero-intro">From the Share button to a working player. Follow these six steps to embed a YouTube video, keep it responsive, and test the finished page.</p>
+      <div class="lesson-meta"><span>6 illustrated steps</span><span>Desktop browser</span><span>No video upload needed</span></div>
+    </section>
+
+    <div class="container lesson-layout">
+      <aside class="lesson-nav" aria-label="Tutorial contents">
+        <p class="eyebrow">In this tutorial</p>
+        <ol>
+          <li><a href="#step-1">Open the video</a></li>
+          <li><a href="#step-2">Choose Embed</a></li>
+          <li><a href="#step-3">Copy the code</a></li>
+          <li><a href="#step-4">Add the HTML</a></li>
+          <li><a href="#step-5">Style the player</a></li>
+          <li><a href="#step-6">Save and test</a></li>
+        </ol>
+        <a class="result-link" href="#finished-video">Watch the finished example</a>
+        <div class="files">
+          <p><strong>Try the example files</strong></p>
+          <a href="video-example.html" download>Download HTML</a>
+          <a href="video-example.css" download>Download CSS</a>
+        </div>
+      </aside>
+
+      <div class="lesson-content" id="tutorial">
+        <section class="before-you-start" aria-labelledby="before-title">
+          <h2 id="before-title">Before you start</h2>
+          <p>Have a desktop browser, a text editor, and an HTML file ready. Our example is <a href="https://www.youtube.com/watch?v=piuKlpJmjfg">NASA Goddard's <cite>Three Years of Sun in Three Minutes</cite></a>, an educational video showing the Sun.</p>
+          <p class="small-note">The YouTube screenshots use its Chinese interface: <strong lang="zh-CN">分享</strong> = Share, <strong lang="zh-CN">嵌入</strong> = Embed, and <strong lang="zh-CN">复制</strong> = Copy. Select a screenshot to see it at full size.</p>
+        </section>
+
+        <ol class="steps">
+          <li class="step" id="step-1">
+            <div class="step-heading"><span class="step-number" aria-hidden="true">1</span><h2>Open the video and select Share</h2></div>
+            <p>Open the example video on YouTube in a desktop browser. Check the title and channel, then select <strong>Share</strong> below the player. On a narrow layout, Share may appear as a curved-arrow icon without a text label.</p>
+            <figure class="screenshot">
+              <a href="pic/video-tutorial/01-share-button.jpg" target="_blank" rel="noopener"><img src="pic/video-tutorial/01-share-button.jpg" alt="Cropped YouTube title and action bar for the NASA video, with the curved Share icon on the right." loading="lazy"></a>
+              <figcaption>The video title and the action bar directly below the player.</figcaption>
+            </figure>
+          </li>
+
+          <li class="step" id="step-2">
+            <div class="step-heading"><span class="step-number" aria-hidden="true">2</span><h2>Choose the Embed option</h2></div>
+            <p>In the sharing window, select <strong>Embed</strong>, shown with the <strong>&lt; &gt;</strong> symbol. This opens the player preview and HTML code. The ordinary sharing link is a watch-page URL; it is different from the iframe embed code.</p>
+            <figure class="screenshot screenshot-small">
+              <a href="pic/video-tutorial/02-embed-option.jpg" target="_blank" rel="noopener"><img src="pic/video-tutorial/02-embed-option.jpg" alt="Cropped YouTube sharing window showing the Embed option, marked with angle brackets, at the left." loading="lazy"></a>
+              <figcaption>Select Embed (<span lang="zh-CN">嵌入</span>), the first option in this sharing window.</figcaption>
+            </figure>
+          </li>
+
+          <li class="step" id="step-3">
+            <div class="step-heading"><span class="step-number" aria-hidden="true">3</span><h2>Copy the complete iframe code</h2></div>
+            <p>Leave <strong>Start at</strong> unchecked to begin at the start of the video. Select <strong>Copy</strong> at the bottom of the embed panel. Copy the entire block, from <code>&lt;iframe</code> through <code>&lt;/iframe&gt;</code>.</p>
+            <figure class="screenshot screenshot-small">
+              <a href="pic/video-tutorial/03-copy-code.jpg" target="_blank" rel="noopener"><img src="pic/video-tutorial/03-copy-code.jpg" alt="Cropped YouTube embed panel with the iframe HTML selected and the Copy button at the bottom." loading="lazy"></a>
+              <figcaption>The selected iframe code and the Copy (<span lang="zh-CN">复制</span>) button.</figcaption>
+            </figure>
+            <p class="tip"><strong>No Embed option?</strong> Choose another suitable video if its owner has disabled embedding. Age-restricted videos may also be unavailable in an embedded player.</p>
+          </li>
+
+          <li class="step" id="step-4">
+            <div class="step-heading"><span class="step-number" aria-hidden="true">4</span><h2>Paste the player into your HTML</h2></div>
+            <p>Open your HTML file in a text editor. Paste the copied iframe inside <code>&lt;body&gt;</code>, where you want the video to appear. Our example places it inside <code>&lt;main&gt;</code>, below a heading. Add <code>class="video-frame"</code> and a descriptive <code>title</code>, and save the file as <code>video-example.html</code>.</p>
+            <figure class="screenshot">
+              <a href="pic/video-tutorial/04-paste-html.jpg" target="_blank" rel="noopener"><img src="pic/video-tutorial/04-paste-html.jpg" alt="Source view of the saved HTML file, showing a linked external CSS file and the NASA iframe inside the body and main elements." loading="lazy"></a>
+              <figcaption>Source view of the saved example: the iframe is inside the page body.</figcaption>
+            </figure>
+            <p>This cleaned-up version embeds the same video. The optional <code>?si=...</code> sharing parameter has been omitted, and CSS handles the border.</p>
+            <pre><code>&lt;iframe
+  class="video-frame"
+  width="560" height="315"
+  src="https://www.youtube.com/embed/piuKlpJmjfg"
+  title="NASA: Three Years of Sun in Three Minutes"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre>
+            <p>The <code>src</code> uses <code>/embed/</code>, not <code>/watch?v=</code>. Keep <code>allowfullscreen</code> so viewers can expand the video.</p>
+          </li>
+
+          <li class="step" id="step-5">
+            <div class="step-heading"><span class="step-number" aria-hidden="true">5</span><h2>Make it responsive with external CSS</h2></div>
+            <p>Create <code>video-example.css</code> in the same folder as your HTML file. Add the rules below, then link the CSS file inside your HTML's <code>&lt;head&gt;</code>. The player will fit its container and keep a 16:9 shape.</p>
+            <figure class="screenshot">
+              <a href="pic/video-tutorial/05-external-css.jpg" target="_blank" rel="noopener"><img src="pic/video-tutorial/05-external-css.jpg" alt="Source view of the separate CSS file, including comments and responsive video-frame rules for width, height, aspect ratio, and border." loading="lazy"></a>
+              <figcaption>The example's styling is stored in a separate, commented CSS file.</figcaption>
+            </figure>
+            <pre><code>&lt;!-- Put this in the HTML head. --&gt;
+&lt;link rel="stylesheet" href="video-example.css"&gt;</code></pre>
+            <pre><code>/* Put this in video-example.css. */
+.video-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+}</code></pre>
+          </li>
+
+          <li class="step" id="step-6">
+            <div class="step-heading"><span class="step-number" aria-hidden="true">6</span><h2>Save, publish, and test playback</h2></div>
+            <p>Save both files. Upload the HTML and CSS together to your GitHub Pages repository, then open the published HTML page over <strong>HTTPS</strong>. Select <strong>Play</strong> and check that the picture moves and the playback time advances. Try the fullscreen control and a smaller browser window, too.</p>
+            <figure class="screenshot">
+              <a href="pic/video-tutorial/06-test-playback.jpg" target="_blank" rel="noopener"><img src="pic/video-tutorial/06-test-playback.jpg" alt="The saved example webpage showing NASA's Sun video playing inside an embedded YouTube player." loading="lazy"></a>
+              <figcaption>The example webpage with the video playing inside the page.</figcaption>
+            </figure>
+            <p class="tip"><strong>Local preview:</strong> Serve the folder with <code>python -m http.server 8000</code>, then visit <code>http://localhost:8000/video-example.html</code>. A web server supplies the page context YouTube expects; opening an HTML file directly with <code>file://</code> can cause playback error 153.</p>
+            <p><a href="video-example.html">Open the standalone example webpage</a></p>
+          </li>
+        </ol>
+
+        <section class="reference-note" aria-labelledby="reference-title">
+          <h2 id="reference-title">If something does not load</h2>
+          <p>Check that the iframe URL contains the correct video ID, the CSS filename matches the link, and the video permits embedding. If the player is blocked by your network, try the direct YouTube link beneath it.</p>
+          <p class="small-note">References: <a href="https://support.google.com/youtube/answer/171780?hl=en">YouTube's official embedding instructions</a> and <a href="https://svs.gsfc.nasa.gov/11255/">NASA's video information and credits</a>. YouTube controls may change over time.</p>
+        </section>
+
+        <section class="finished-video" id="finished-video" aria-labelledby="finished-title">
+          <p class="eyebrow">The finished result</p>
+          <h2 id="finished-title">Same video. Now on this page.</h2>
+          <p>Press Play to watch the exact NASA video used throughout the tutorial.</p>
+          <iframe
+            class="video-frame"
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/piuKlpJmjfg"
+            title="NASA: Three Years of Sun in Three Minutes"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+          </iframe>
+          <p class="video-credit">Video: NASA Goddard &middot; <cite>Three Years of Sun in Three Minutes</cite><br><a href="https://www.youtube.com/watch?v=piuKlpJmjfg">Watch directly on YouTube</a></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="container">Web Lab &middot; Video Embedding Tutorial Assignment &middot; Styled with an external CSS file.</footer>
+</body>
+</html>
